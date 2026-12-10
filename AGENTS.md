@@ -14,8 +14,8 @@
 
 ## 3. Escopo, Aliases e Fontes
 - **Estádios:** `Arena` (Arena da Baixada / Mário Celso Petraglia / *naming rights*), `Couto` (Couto Pereira / Major Antônio Couto Pereira), `Vila` (Vila Capanema / Durival Britto e Silva).
-- **Trava de confirmação:** Incluir na agenda apenas jogos e shows com **data e horário confirmados** (excluir *Tabela Básica*/data-base e eventos sem horário).
-- **Jogos:** Qualquer partida oficial com bilheteria/acesso aberto nos 3 estádios (masculino, feminino, Seleções, continentais, terceiros; excluir CT e portões fechados). Validar o **estádio confirmado** e deduplicar clássicos. Nomes locais: `Athletico`, `Coritiba`, `Paraná`.
+- **Trava de confirmação:** Incluir na agenda apenas jogos e shows com **data e horário confirmados**. Horário-padrão de *Tabela Básica* (mesmo replicado em material promocional de clube) só conta como confirmado após desmembramento oficial da federação.
+- **Jogos:** Apenas futebol profissional principal (clubes masculino/feminino e Seleções) com bilheteria/acesso aberto nos 3 estádios (excluir base, amador, CT e portões fechados). Validar o **estádio confirmado** e deduplicar clássicos. Nomes locais: `Athletico`, `Coritiba`, `Paraná`.
   - *Autoridade:* `conmebol.com`, `cbf.com.br`, `federacaopr.com.br` > `athletico.com.br`, `coritiba.com.br`, `paranaclube.com.br`. *Fallback:* `ge.globo.com`.
 - **Shows/Eventos:** Uso de arquibancada/gramado com acesso/ingresso aberto (excluir tours, camarotes e eventos privados).
   - *Fontes:* `ingresse.com`, `eventim.com.br`, `ticketmaster.com.br`, `diskingressos.com.br` > sites dos estádios/clubes > `curitibacult.com.br`.
@@ -32,11 +32,11 @@ Incluir sempre como item próprio, sem buscar em portais governamentais:
    - **Ordem na mesma data:** `Feriado` > `HH:MM` crescente > alfabética. Eventos em dia de feriado recebem `**[Feriado]**` ao final.
    - **Sem itens:** `Nenhum feriado ou evento confirmado no período.`
 2. **Rodapé (após `---`):**
-   - *Opcional:* Incluir `*Sem tabela detalhada na janela: ...*` **somente** se houver campeonato na janela ainda sem horários confirmados.
+   - *Opcional:* Incluir `*Sem tabela detalhada na janela: ...*` **somente** se houver campeonato na janela ainda sem horários confirmados (apenas o nome do campeonato, sem datas provisórias).
    - **Fontes:** Links Markdown compactos (`[Rótulo](URL)`) mapeando cada evento 1-para-1 e confirmando estádios sem eventos (sem URLs brutas).
 
 ## 6. Exemplo Canônico
-```markdown
+~~~markdown
 # Curitiba — Próximos 30 dias
 
 *10/12/2026 a 09/01/2027 · Verificado em 10/12/2026: Arena, Couto, Vila*
@@ -51,4 +51,4 @@ Incluir sempre como item próprio, sem buscar em portais governamentais:
 *Sem tabela detalhada na janela: Campeonato Paranaense 2027*
 
 **Fontes:** [19/12 Alok](https://...) · [25/12 Show](https://...) · [06/01 Athletico](https://...) · [Vila sem eventos](https://...)
-```
+~~~
