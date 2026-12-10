@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+
+site:
+  title: Eventos Curitiba
+  structure:
+    - type: space
+      key: eventos-curitiba
+      title: Eventos Curitiba
+      path: eventos-curitiba
+      default: true
+      content:
+        directory: /
