@@ -1,33 +1,54 @@
-# Diretrizes
+# Agenda Curitiba — Diretrizes de Execução
 
-Regras para manutenção da agenda de eventos em Curitiba ([`README.md`](./README.md)).
+**Comando imediato:** Ao receber este documento, execute a busca para hoje e responda diretamente no chat com a **agenda em Markdown limpo no topo**, seguida de `---` e do **rodapé compacto de fontes**. Não peça confirmação e não exporte arquivos.
 
-## Princípios
+## 1. Data e Janela
+- **Data (`D+0`):** Confirmar hoje em `America/Sao_Paulo` (se incerto no ambiente, perguntar ao usuário antes de buscar).
+- **Janela:** `D+0` a `D+30` (inclusivo), considerando `D+0` inteiro (`00:00`–`23:59` BRT).
 
-- **Agent-agnostic e reprodutível:** Estas regras são independentes de ferramenta, modelo ou plataforma. Qualquer pessoa, agente de IA ou script que siga este documento deve produzir o mesmo resultado a partir das mesmas fontes.
-- **KISS e Mobile-First:** Sem emojis, sem tabelas largas, sem separadores excessivos e sem dependências externas além de Markdown padrão.
+## 2. Regras de Confiabilidade
+- **Zero memória de treino:** Todo jogo ou show exige evidência ao vivo nesta execução com **ano (`AAAA`) confirmado** na fonte.
+- **Checagem dupla:** Cada estádio só é verificado após pesquisar **jogos e shows separadamente**.
+- **Falha parcial:** Fonte acessível sem eventos = **verificada**. Marcar `Não verificado` só se a fonte falhar ou sem busca web (sem web, listar ao menos os feriados).
+- **Atualizações:** Prevalece a publicação mais recente; checar adiamentos, cancelamentos e trocas de local.
 
-## Escopo
+## 3. Escopo, Aliases e Fontes
+- **Estádios:** `Arena` (Arena da Baixada / Mário Celso Petraglia / *naming rights*), `Couto` (Couto Pereira / Major Antônio Couto Pereira), `Vila` (Vila Capanema / Durival Britto e Silva).
+- **Trava de confirmação:** Incluir na agenda apenas jogos e shows com **data e horário confirmados** (excluir *Tabela Básica*/data-base e eventos sem horário).
+- **Jogos:** Qualquer partida oficial com bilheteria/acesso aberto nos 3 estádios (masculino, feminino, Seleções, continentais, terceiros; excluir CT e portões fechados). Validar o **estádio confirmado** e deduplicar clássicos. Nomes locais: `Athletico`, `Coritiba`, `Paraná`.
+  - *Autoridade:* `conmebol.com`, `cbf.com.br`, `federacaopr.com.br` > `athletico.com.br`, `coritiba.com.br`, `paranaclube.com.br`. *Fallback:* `ge.globo.com`.
+- **Shows/Eventos:** Uso de arquibancada/gramado com acesso/ingresso aberto (excluir tours, camarotes e eventos privados).
+  - *Fontes:* `ingresse.com`, `eventim.com.br`, `ticketmaster.com.br`, `diskingressos.com.br` > sites dos estádios/clubes > `curitibacult.com.br`.
 
-- **Janela:** De hoje até 1 mês à frente, inclusivo nos dois extremos, com a data de última atualização no topo do `README.md`. Eventos do dia atual permanecem listados até o fim do dia.
-- **Alterações:** Eventos cancelados ou adiados para fora da janela são removidos na atualização (nunca riscados).
-- **Estrutura:** Cada categoria ou local com agenda no período usa um título `##` (H2), sempre com o nome popular (ex.: `Arena da Baixada`, `Couto Pereira`, `Vila Capanema`).
-- **Ordem:** `## Feriados` primeiro, seguido pelos locais em ordem alfabética. Dentro de cada seção, os itens seguem ordem cronológica crescente, com desempate por ordem alfabética do nome do evento ou feriado.
-- **Feriados:** Listar apenas feriados oficiais (nacionais, estaduais e municipais). Pontos facultativos entram apenas como nota breve em itálico, quando relevantes.
-- **Eventos em estádios:** Jogos de futebol masculino e shows com data e horário definidos.
+## 4. Feriados Oficiais em Curitiba (embutidos, sem pontos facultativos)
+Incluir sempre como item próprio, sem buscar em portais governamentais:
+- **Fixos:** `01/01` Confraternização Universal · `21/04` Tiradentes · `01/05` Dia do Trabalho · `07/09` Independência do Brasil · `08/09` Nossa Senhora da Luz dos Pinhais · `12/10` Nossa Senhora Aparecida · `02/11` Finados · `15/11` Proclamação da República · `20/11` Dia Nacional de Zumbi e da Consciência Negra · `25/12` Natal.
+- **Móveis (Sexta-Feira Santa · Corpus Christi):** `2026` 03/04 · 04/06 | `2027` 26/03 · 27/05 | `2028` 14/04 · 15/06 | `2029` 30/03 · 31/05 | `2030` 19/04 · 20/06.
+- **Eleições (feriado nacional):** 1º turno fixo (`2026` 04/10 · `2028` 01/10 · `2030` 06/10). 2º turno condicional, incluir **somente se confirmado após o 1º turno** (`2026` 25/10 · `2028` 29/10 · `2030` 27/10).
 
-## Formatação
+## 5. Formato de Saída
+1. **Agenda (topo):** Seguir exatamente o estilo visual do Exemplo Canônico (sem `##` e sem dia da semana).
+   - **Horário:** Início oficial em 24h (em shows com apenas um horário publicado, usar esse; se houver portões e show, usar o início do show).
+   - **Ordem na mesma data:** `Feriado` > `HH:MM` crescente > alfabética. Eventos em dia de feriado recebem `**[Feriado]**` ao final.
+   - **Sem itens:** `Nenhum feriado ou evento confirmado no período.`
+2. **Rodapé (após `---`):**
+   - *Opcional:* Incluir `*Sem tabela detalhada na janela: ...*` **somente** se houver campeonato na janela ainda sem horários confirmados.
+   - **Fontes:** Links Markdown compactos (`[Rótulo](URL)`) mapeando cada evento 1-para-1 e confirmando estádios sem eventos (sem URLs brutas).
 
-- **Tom afirmativo:** Listar apenas o que está confirmado. Se não houver eventos ou feriados no período, omitir silenciosamente — inclusive o título `##` da seção, evitando cabeçalhos vazios.
-- **Templates fixos (uma linha por item, marcador `-`, travessão `—`, zero à esquerda):**
-  - Feriado: `- **DD/MM (Dia)** — Nome do feriado *(Esfera)*`
-  - Evento: `- **DD/MM (Dia), HHhMM** — Nome do evento *(contexto)*`
-- **Dias da semana:** Usar sempre as abreviações fixas `Dom`, `Seg`, `Ter`, `Qua`, `Qui`, `Sex`, `Sáb`.
-- **Distinção jogo/show:** Jogos trazem a competição no contexto (ex.: `*(Paranaense 2027, 1ª rodada)*`); shows trazem o marcador `Show` (ex.: `*(Show)*`).
-- **Horários:** Padrão 24h com zero à esquerda no fuso `America/Sao_Paulo` (ex.: `09h00`, `18h00`), sempre referente à **abertura dos portões** (sinalizado no cabeçalho do `README.md`). Para shows, usar o horário oficial de abertura dos portões; para jogos de futebol, calcular 2 horas antes do horário oficial de início da partida.
-- **Notas:** Curtas e em itálico, apenas quando estritamente necessárias.
+## 6. Exemplo Canônico
+```markdown
+# Curitiba — Próximos 30 dias
 
-## Fontes
+*10/12/2026 a 09/01/2027 · Verificado em 10/12/2026: Arena, Couto, Vila*
 
-- Usar apenas fontes oficiais (Prefeitura, Governo Estadual/Federal, FPF, CBF, CONMEBOL, sites oficiais de clubes e agendas/bilheterias oficiais de shows) e conferência em imprensa confiável.
-- Registrar toda URL consultada e a data de verificação no [`SOURCES.md`](./SOURCES.md), seguindo a mesma ordem de seções do `README.md`. Priorizar URLs fixas das páginas oficiais e incluir links pontuais apenas quando necessário para comprovar um evento específico.
+- **19/12 · 16:00** — Alok: Áurea Tour *(Couto)*
+- **25/12** — Natal *(Feriado)*
+- **25/12 · 19:00** — Show Especial de Natal *(Arena)* **[Feriado]**
+- **06/01 · 20:00** — Athletico x Azuriz *(Arena)*
+
+---
+
+*Sem tabela detalhada na janela: Campeonato Paranaense 2027*
+
+**Fontes:** [19/12 Alok](https://...) · [25/12 Show](https://...) · [06/01 Athletico](https://...) · [Vila sem eventos](https://...)
+```
